@@ -19,6 +19,15 @@ export interface JobsResult {
  * columns, so those fall back to safe defaults — a live row is still a real,
  * displayable job.
  */
+function relativePostedAt(iso: unknown): string {
+  const d = new Date(String(iso ?? ''))
+  if (Number.isNaN(d.getTime())) return 'Recently'
+  const days = Math.floor((Date.now() - d.getTime()) / 86_400_000)
+  if (days <= 0) return 'Today'
+  if (days === 1) return '1 day ago'
+  return `${days} days ago`
+}
+
 function mapDbJob(row: Record<string, unknown>): Job {
   const min = typeof row.salary_min === 'number' ? row.salary_min : 0
   const max = typeof row.salary_max === 'number' ? row.salary_max : 0
@@ -46,7 +55,7 @@ function mapDbJob(row: Record<string, unknown>): Job {
           ? `${formatCurrencyZAR(annual)} / year`
           : 'Salary on application',
     annualSalary: annual,
-    postedAt: String(row.created_at ?? new Date().toISOString()),
+    postedAt: relativePostedAt(row.created_at),
     description: String(row.description ?? ''),
     requirements: Array.isArray(row.requirements) ? (row.requirements as string[]) : [],
     responsibilities: [],
