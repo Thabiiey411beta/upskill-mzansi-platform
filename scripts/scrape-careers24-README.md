@@ -105,6 +105,22 @@ Every daily run must, BEFORE inserting new jobs:
 3. Only then insert the new jobs. A job with no verified apply link does
    not go live: curated/no-source jobs are not listed at all.
 
+**Never re-insert blocklist (advert IDs proven to be body-mismatches):**
+- `2396428` — "Mid-Level MS SQL DBA" (Tumaini Consulting): the advert
+  body describes an AI Data Analytics Internal Auditor role, not a DBA.
+  Deactivated 28 Nov as job-054, excluded 29 + 30 Nov, wrongly
+  re-inserted 1 Dec as job-077 and deactivated again the same day.
+- `2393696` — "Diesel Mechanic" (Hire Resolve): the advert body
+  describes a Code 14 truck-driver role, not a diesel mechanic.
+  Excluded 29 + 30 Nov, wrongly re-inserted 1 Dec as job-079 and
+  deactivated again the same day.
+
+Why they keep coming back: dedupe only checks ACTIVE rows, so a
+deactivated bad advert looks "new" the next morning. Before inserting
+any job, check its advert ID against this list AND open its detail page
+to confirm the body matches the title — a salary on the card is not
+proof the body matches. Add newly proven mismatches to this list.
+
 The 28 Nov cleanup deactivated 13 bad Careers24 jobs + all 30 curated
 no-source jobs, leaving 17 verified jobs live. The daily scraper refills
 the site with fresh verified jobs (~15/day).
